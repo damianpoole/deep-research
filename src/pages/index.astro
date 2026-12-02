@@ -18,17 +18,25 @@ reports.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   <body class="min-h-screen bg-slate-900 text-neutral-100">
     <main class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <header class="max-w-2xl">
-        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-teal-400">Deep Research</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-teal-400">
+          Deep Research
+        </p>
         <h1 class="mt-4 text-4xl font-semibold tracking-tight text-orange-500 sm:text-5xl">
           Research reports, ready on your tailnet.
         </h1>
         <p class="mt-4 text-base leading-7 text-neutral-400 sm:text-lg">
-          Long-form reports from Hermes, rendered for fast reading on desktop or mobile.
+          Long-form reports from Hermes, rendered for fast reading on desktop or
+          mobile.
         </p>
       </header>
 
       <section class="mt-10 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4 sm:p-5">
-        <label class="block text-sm font-medium text-neutral-300" for="report-search">Search reports</label>
+        <label
+          class="block text-sm font-medium text-neutral-300"
+          for="report-search"
+        >
+          Search reports
+        </label>
         <input
           id="report-search"
           type="search"
@@ -40,9 +48,12 @@ reports.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
       <section class="mt-6">
         <div class="mb-4 flex items-center justify-between gap-4">
           <p class="text-sm text-neutral-400">
-            <span id="report-count">{reports.length}</span> report{reports.length === 1 ? '' : 's'} available
+            <span id="report-count">{reports.length}</span>
+            {reports.length === 1 ? ' report available' : ' reports available'}
           </p>
-          <p id="empty-state" class="hidden text-sm text-neutral-500">No reports match your search.</p>
+          <p id="empty-state" class="hidden text-sm text-neutral-500">
+            No reports match your search.
+          </p>
         </div>
 
         <div id="report-list" class="space-y-4">
@@ -64,7 +75,11 @@ reports.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
       const emptyState = document.querySelector('#empty-state');
       const count = document.querySelector('#report-count');
 
-      if (searchInput instanceof HTMLInputElement && emptyState instanceof HTMLElement && count instanceof HTMLElement) {
+      if (
+        searchInput instanceof HTMLInputElement &&
+        emptyState instanceof HTMLElement &&
+        count instanceof HTMLElement
+      ) {
         const update = () => {
           const query = searchInput.value.trim().toLowerCase();
           let visible = 0;
