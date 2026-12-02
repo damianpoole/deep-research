@@ -4,14 +4,16 @@ A small Astro site that renders markdown reports from a local directory for comf
 
 ## Requirements
 
-- Node.js 22.12+
-- npm
+- Node.js 24 LTS (24.16.0 or newer within the 24.x release line)
+- npm (bundled with Node.js)
 - Tailscale (optional, only for tailnet serving)
 
 ## Install
 
+If you use nvm, run `nvm install` and `nvm use` to select Node 24 from `.nvmrc`.
+
 ```bash
-npm install
+npm ci
 cp .env.example .env
 ```
 
@@ -27,14 +29,20 @@ npm run dev
 
 Open http://localhost:4321
 
-## Build
+## Checks
+
+GitHub Actions runs these checks on Node 24 for pull requests and pushes to `main`:
 
 ```bash
-npm run build
-npm run check
+npm run lint         # ESLint for JavaScript, TypeScript, and Astro
+npm run format:check # Prettier check; use npm run format to apply fixes
+npm test             # Node.js unit tests
+RESEARCH_DIR=./test/fixtures/reports npm run check # Astro type checks
 ```
 
-The static output is written to `dist/`.
+## Build
+
+Run `npm run build` to write the static site to `dist/`.
 
 ## Configure the report directory
 
